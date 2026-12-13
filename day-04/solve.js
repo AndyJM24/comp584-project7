@@ -3,7 +3,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-// Reads input.txt from the same folder as solve.js regardless of where the command is run
+// Reads input.txt from the same folder as solve.js
 // https://nodejs.org/api/path.html#pathjoinpaths
 // https://nodejs.org/api/fs.html#fsreadfilesyncpath-options
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim
@@ -24,7 +24,6 @@ if (input === "") {
 // Prints out the answers for both parts in the terminal
 // https://nodejs.org/api/console.html
 // https://nodejs.org/api/process.html#processexitcode
-
 // Blank lines separate the passports and each field is split into a key and value
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push
@@ -37,17 +36,14 @@ for (const block of input.split(/\r?\n(?:[ \t]*\r?\n)+/)) {
   }
   passports.push(passport);
 }
-
 const requiredFields = ["byr", "iyr", "eyr", "hgt", "hcl", "ecl", "pid"];
 const eyeColors = ["amb", "blu", "brn", "gry", "grn", "hzl", "oth"];
-
 // every() checks if the passport has all the required fields
 // cid is not a required field
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every
 function hasRequiredFields(passport) {
   return requiredFields.every((field) => passport[field] !== undefined);
 }
-
 // Makes sure the year is 4 digits and is in the correct range
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/Number
@@ -64,15 +60,12 @@ function validHeight(value) {
   if (!height) {
     return false;
   }
-
   const amount = Number(height[1]);
   if (height[2] === "cm") {
     return amount >= 150 && amount <= 193;
   }
-
   return amount >= 59 && amount <= 76;
 }
-
 function hasValidValues(passport) {
   // Checks the entire value so extra characters make it invalid
   // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/includes
@@ -84,7 +77,6 @@ function hasValidValues(passport) {
     && eyeColors.includes(passport.ecl)
     && /^\d{9}$/.test(passport.pid);
 }
-
 let part1 = 0;
 let part2 = 0;
 for (const passport of passports) {
@@ -95,6 +87,5 @@ for (const passport of passports) {
     }
   }
 }
-
 console.log("Part 1:", part1);
 console.log("Part 2:", part2);
