@@ -28,7 +28,6 @@ const numbers = input.split(/\r?\n/).map(Number);
 const target = 2020;
 
 function findPairProduct() {
-  // Starting j after i makes sure the same entry isn't picked twice
   for (let i = 0; i < numbers.length; i++) {
     for (let j = i + 1; j < numbers.length; j++) {
       if (numbers[i] + numbers[j] === target) {
@@ -36,7 +35,6 @@ function findPairProduct() {
       }
     }
   }
-
   return null;
 }
 function findTripleProduct() {

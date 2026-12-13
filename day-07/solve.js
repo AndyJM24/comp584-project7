@@ -15,16 +15,13 @@ try {
   console.error("Could not read input.txt: " + error.message);
   process.exit(1);
 }
-
 if (input === "") {
   console.error("Paste your Day 7 puzzle input into input.txt.");
   process.exit(1);
 }
-
 // Prints out the answers for both parts in the terminal
 // https://nodejs.org/api/console.html
 // https://nodejs.org/api/process.html#processexitcode
-
 // Each bag color is paired with the colors and amounts it contains
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split
@@ -32,7 +29,6 @@ if (input === "") {
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/Number
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push
 const rules = new Map();
-
 for (const line of input.split(/\r?\n/)) {
   const [outerColor, contents] = line.split(" bags contain ");
   const children = [];
@@ -46,10 +42,8 @@ for (const line of input.split(/\r?\n/)) {
 
   rules.set(outerColor, children);
 }
-
 const target = "shiny gold";
 const canContainGold = new Map();
-
 function canContainTarget(color) {
   // Uses the saved result if this color has already been checked
   if (canContainGold.has(color)) {

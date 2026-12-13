@@ -2,8 +2,7 @@
 // https://nodejs.org/api/modules.html#requireid
 const fs = require("node:fs");
 const path = require("node:path");
-
-// Reads input.txt from the same folder as solve.js regardless of where the command is run
+// Reads input.txt from the same folder as solve.js
 // https://nodejs.org/api/path.html#pathjoinpaths
 // https://nodejs.org/api/fs.html#fsreadfilesyncpath-options
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim
@@ -15,18 +14,14 @@ try {
   console.error("Could not read input.txt: " + error.message);
   process.exit(1);
 }
-
 if (input === "") {
   console.error("Paste your Day 10 puzzle input into input.txt.");
   process.exit(1);
 }
-
 // Prints out the answers for both parts in the terminal
 // https://nodejs.org/api/console.html
 // https://nodejs.org/api/process.html#processexitcode
-
-// Sorts the adapter ratings from lowest to highest
-// The device is 3 jolts higher than the last adapter
+// Sorts the adapter ratings from lowest to highest AND the device is 3 jolts higher than the last adapter
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort

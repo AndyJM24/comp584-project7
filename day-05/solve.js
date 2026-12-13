@@ -2,7 +2,6 @@
 // https://nodejs.org/api/modules.html#requireid
 const fs = require("node:fs");
 const path = require("node:path");
-
 // Reads input.txt from the same folder as solve.js regardless of where the command is run
 // https://nodejs.org/api/path.html#pathjoinpaths
 // https://nodejs.org/api/fs.html#fsreadfilesyncpath-options
@@ -39,7 +38,6 @@ function getSeatId(pass) {
 
   return id;
 }
-
 // Sorts the seat IDs from lowest to highest so the last ID is the largest
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map

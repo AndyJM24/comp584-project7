@@ -2,7 +2,6 @@
 // https://nodejs.org/api/modules.html#requireid
 const fs = require("node:fs");
 const path = require("node:path");
-
 // Reads input.txt from the same folder as solve.js regardless of where the command is run
 // https://nodejs.org/api/path.html#pathjoinpaths
 // https://nodejs.org/api/fs.html#fsreadfilesyncpath-options
@@ -35,11 +34,9 @@ if (!Number.isInteger(preamble) || preamble < 2) {
   console.error("Use an integer of at least 2 for the preamble length.");
   process.exit(1);
 }
-
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map
 const numbers = input.split(/\r?\n/).map(Number);
-
 function hasSum(index) {
   // Checks pairs with different values from just the preamble
   for (let i = index - preamble; i < index; i++) {
@@ -49,20 +46,16 @@ function hasSum(index) {
       }
     }
   }
-
   return false;
 }
-
 function findInvalidNumber() {
   for (let i = preamble; i < numbers.length; i++) {
     if (!hasSum(i)) {
       return numbers[i];
     }
   }
-
   return null;
 }
-
 function findWeakness(target) {
   // Adds one number at a time and keeps track of the sum, smallest, and largest numbers
   // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/min
@@ -71,7 +64,6 @@ function findWeakness(target) {
     let sum = numbers[start];
     let smallest = numbers[start];
     let largest = numbers[start];
-
     // Starting at start + 1 makes sure at least 2 numbers are used
     for (let end = start + 1; end < numbers.length; end++) {
       const value = numbers[end];

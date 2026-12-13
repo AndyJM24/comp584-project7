@@ -34,7 +34,6 @@ let part2 = 0;
 
 for (const group of groups) {
   const people = group.split(/\r?\n/);
-
   // A Set only keeps one copy of each letter
   // Starts the shared answers with the first person's letters
   // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set
@@ -46,7 +45,6 @@ for (const group of groups) {
     for (const letter of currentAnswers) {
       anyone.add(letter);
     }
-
     // Removes the letter if the current person didn't answer yes to it
     for (const letter of everyone) {
       if (!currentAnswers.has(letter)) {
@@ -54,7 +52,6 @@ for (const group of groups) {
       }
     }
   }
-
   part1 += anyone.size;
   part2 += everyone.size;
 }
